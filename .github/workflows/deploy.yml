@@ -3,6 +3,7 @@ name: Deploy to KonsoleH + GitHub Pages (lambdasoftware.be)
 # One-time setup: repo Settings -> Secrets and variables -> Actions.
 #   Secrets:   SFTP_USERNAME, SFTP_PASSWORD
 #   Variables: SFTP_HOST, SFTP_PORT, SFTP_REMOTE_PATH
+#   Optional:  GOATCOUNTER_CODE variable (turns on analytics, see ADR 5)
 #
 # GitHub Pages also needs: repo Settings -> Pages -> Build and deployment ->
 # Source: "GitHub Actions" (one-time, one click).
@@ -85,6 +86,9 @@ jobs:
 
       - name: Build with Astro
         run: npm run build
+        env:
+          # Empty/unset = the site is built without analytics.
+          PUBLIC_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
 
       - name: Deploy dist/ over SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6

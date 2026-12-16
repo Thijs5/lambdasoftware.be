@@ -40,6 +40,25 @@ test('homepage renders without visual regressions', async ({ page }) => {
   expect(consoleErrors, 'page logged console/JS errors').toEqual([]);
 });
 
+// Fonts and scripts are self-hosted so visitors' IP addresses aren't shared
+// with third parties. (GoatCounter's count is skipped on localhost; see
+// analytics.spec.ts.)
+test('homepage loads nothing from other origins', async ({ page, baseURL }) => {
+  const external: string[] = [];
+  page.on('request', (req) => {
+    const url = new URL(req.url());
+    if (url.protocol.startsWith('http') && url.origin !== baseURL) external.push(req.url());
+  });
+
+  await gotoHomepage(page);
+
+  expect(external).toEqual([]);
+  const loadedFonts = await page.evaluate(() =>
+    [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, ''))
+  );
+  expect(loadedFonts.sort()).toEqual(['JetBrains Mono', 'Manrope']);
+});
+
 test.describe('mobile viewport', () => {
   // Narrower than both CSS breakpoints (34rem / 55rem) in index.astro so a
   // dependency bump that breaks the responsive layout shows up here even

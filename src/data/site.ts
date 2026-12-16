@@ -83,3 +83,7 @@ export const site = {
     cta: 'Email me',
   },
 } as const;
+
+// GoatCounter site code (the MYCODE in MYCODE.goatcounter.com). Set only in the
+// deploy workflow, so dev and local builds ship no analytics at all.
+export const goatcounterCode: string | undefined = import.meta.env.PUBLIC_GOATCOUNTER_CODE;

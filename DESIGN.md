@@ -51,7 +51,7 @@ extends it into the tokens below, all derived from the sheet.
 | Accent text  | `--accent-strong: #6D28D9` for links/small text on white (~5.7:1, AA). `#7C3AED` stays for fills and large elements. |
 | Semantic     | `--bg`, `--bg-elevated`, `--text`, `--text-muted`, `--rule`, `--link`, `--brand`, `--focus` — remapped under `prefers-color-scheme: dark`. |
 | Dark mode    | `bg` = Ink, muted text `#9AA0A8` (neutral, no blue cast), link to violet-300 `#A78BFA` for contrast on near-black. |
-| Type         | System stacks only — **0 KB of web fonts** (the brief prioritised load speed). Sans system stack for all display type and body; mono system stack reserved as an accent — wordmark, section numbers, uppercase labels, buttons. Keeps the brand's mono flavour without making it hard to read. Swap in a self-hosted subset later if brand-exact glyphs matter. |
+| Type         | Manrope for display and body; JetBrains Mono reserved as an accent (wordmark, terminal block). Both self-hosted, with system stacks as fallback. |
 | Type scale   | ~1.25 ratio, `clamp()` for `h2`/display so it is fluid without breakpoints. Display floor kept low (`1.9rem`) so the two-line hero headline never overflows a narrow phone. |
 | Muted text   | `--text-muted: #64748b` (light) / `#94a3b8` (dark) — neutral slate, ~4.76:1 on white (AA for normal text). |
 | Section head | Short `2rem × 2px` accent bar above each `h2` (`::before`); mono number prefix in `--brand`. |
@@ -62,13 +62,16 @@ extends it into the tokens below, all derived from the sheet.
 
 ## Performance choices
 
-- Astro static output, **no islands / no client JS**.
+- Astro static output, **no islands / no framework JS**. Client JS is limited to
+  the terminal type-in script and the async analytics script.
 - `build.inlineStylesheets: 'always'` + `compressHTML` — the page is one HTML
   request with no render-blocking CSS.
-- Two web fonts (Manrope, JetBrains Mono) from Google Fonts, `preconnect`ed in
-  `Base.astro` — the one deliberate trade against the original zero-KB-fonts
-  brief, made when the design system adopted a real type pairing. No
-  analytics, no other external origins.
+- Two web fonts (Manrope, JetBrains Mono), the one deliberate trade against the
+  original zero-KB-fonts brief, made when the design system adopted a real type
+  pairing. Self-hosted from the `@fontsource-variable` packages (latin subset)
+  and preloaded, so loading the page contacts no third party for fonts.
+- Analytics (GoatCounter, see `docs/adr/0005-goatcounter-analytics.md`) loads
+  async from our own origin and only sends its count to `goatcounter.com`.
 - SVGs carry explicit `width`/`height` to avoid layout shift.
 - `public/og.png` (1200x630) is a static asset generated once from the same
   tokens/logo markup as the live page, not rendered at request time.
