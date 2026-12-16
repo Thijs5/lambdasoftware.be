@@ -3,7 +3,7 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/Brussels",
   "schedule": ["* 0-5 * * 1"],
-  "prConcurrentLimit": 5,
+  "prConcurrentLimit": 0,
   "automerge": false,
   "vulnerabilityAlerts": {
     "enabled": true,
