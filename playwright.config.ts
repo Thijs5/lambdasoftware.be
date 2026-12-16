@@ -19,6 +19,9 @@ export default defineConfig({
     // just print status and exit instead of serving, which crashes this
     // webServer. sirv has no such lifecycle to fight.
     command: 'npm run build && npx sirv dist --port 4321 --quiet',
+    // Placeholder code so the tested build includes analytics. count.js
+    // ignores localhost, so nothing is sent unless a test opts in.
+    env: { PUBLIC_GOATCOUNTER_CODE: 'e2e-test' },
     url: 'http://localhost:4321',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

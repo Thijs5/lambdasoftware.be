@@ -5,11 +5,10 @@
 ![TypeScript](https://img.shields.io/badge/typescript-6-3178C6?logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/node-24-339933?logo=nodedotjs&logoColor=white)
 ![Tested with Playwright](https://img.shields.io/badge/tested%20with-playwright-2EAD33?logo=playwright&logoColor=white)
-![Zero client JS](https://img.shields.io/badge/client--side%20JS-0KB-blue)
 
 Single-page site for **Thijs Dickmans** / lambda_software. Built with Astro, static
-output, zero client-side JavaScript, and the CSS inlined into the HTML so the page
-loads as one document with one request.
+output, no framework JavaScript, and the CSS inlined into the HTML so nothing
+of ours blocks rendering.
 
 ## Develop
 
@@ -40,6 +39,7 @@ Structure and styling:
 - `src/pages/llms.txt.ts` machine-readable summary for AI crawlers
 - `src/components/Logo.astro` the mark (inline SVG) and wordmark
 - `src/layouts/Base.astro` `<head>`, meta, Open Graph, structured data
+- `public/count.js` unmodified copy of GoatCounter's analytics script
 
 Design decisions and the brand-sheet rating live in `DESIGN.md`.
 
@@ -47,7 +47,8 @@ Design decisions and the brand-sheet rating live in `DESIGN.md`.
 
 `e2e/` holds a Playwright suite that checks the homepage renders correctly (visual
 regression against committed screenshots) and that the SEO endpoints (sitemap,
-robots.txt, llms.txt) respond as expected. It runs alongside type checks on pull requests targeting
+robots.txt, llms.txt) respond as expected, and that the page keeps working when
+analytics is unavailable. It runs alongside type checks on pull requests targeting
 `main` and before deployment, so a broken build or a visual regression blocks the release. See the
 pinned Playwright version note in `.github/workflows/deploy.yml` before bumping
 `@playwright/test`.
@@ -110,6 +111,21 @@ Variables tab:
 | `SFTP_HOST`        | host from the KonsoleH FTP/SFTP panel                      |
 | `SFTP_PORT`        | usually `22`                                               |
 | `SFTP_REMOTE_PATH` | webspace folder that serves the domain (e.g. `/httpdocs`)  |
+| `GOATCOUNTER_CODE` | optional; `MYCODE` from `MYCODE.goatcounter.com`. Unset = no analytics |
+
+## Analytics
+
+[GoatCounter](https://www.goatcounter.com) counts pageviews and clicks on the
+email and LinkedIn links. It is only in builds that have
+`PUBLIC_GOATCOUNTER_CODE` set, which the deploy workflow takes from the
+`GOATCOUNTER_CODE` variable above. To leave out your own visits, open
+`https://lambdasoftware.be/#toggle-goatcounter` once in each browser.
+
+To update the script: `curl -o public/count.js https://gc.zgo.at/count.js`,
+review the diff, run the e2e suite. Background in
+`docs/adr/0005-goatcounter-analytics.md`.
+
+## Manual deploy
 
 Trigger a deploy manually from the Actions tab (`workflow_dispatch`) if needed.
 

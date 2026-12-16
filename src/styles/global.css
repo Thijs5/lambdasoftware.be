@@ -4,6 +4,23 @@
    Rationale in DESIGN.md.
    =========================================================================== */
 
+/* Self-hosted variable fonts, latin subset only: other scripts fall back to the
+   system stack. Weight ranges match what the design uses. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
 *,
 *::before,
 *::after {

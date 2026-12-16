@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { site } from '../data/site';
+import { goatcounterCode, site } from '../data/site';
 
 const year = new Date().getFullYear();
 const mailto = `mailto:${site.email}`;
@@ -93,17 +93,17 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
           <p class="section-lede">{site.contact.body}</p>
           <dl class="direct">
             <dt>Email</dt>
-            <dd><a href={mailto}>{site.email}</a></dd>
+            <dd><a href={mailto} data-goatcounter-click="email-address">{site.email}</a></dd>
             <dt>Based in</dt>
             <dd>{site.contact.location}</dd>
             <dt>LinkedIn</dt>
             <dd>
-              <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">
+              <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer" data-goatcounter-click="linkedin">
                 {linkedinLabel}<span class="visually-hidden"> (opens in a new tab)</span>
               </a>
             </dd>
           </dl>
-          <a class="btn btn--accent contact-btn" href={mailto}>
+          <a class="btn btn--accent contact-btn" href={mailto} data-goatcounter-click="email-button">
             {site.contact.cta}
             <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -118,6 +118,11 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
     <div class="wrap foot-inner">
       <Logo size={26} wordmark variant="onDark" accent />
       <p class="foot-meta">&copy; {year} Lambda Software · <span class="mono">{site.vatNote}</span></p>
+      {goatcounterCode && (
+        <p class="foot-meta">
+          Visits and contact clicks are counted with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>. No cookies.
+        </p>
+      )}
     </div>
   </footer>
 </Base>
@@ -414,6 +419,10 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
   }
   .foot-meta {
     font-size: 13.5px;
+  }
+  .foot-meta a {
+    color: inherit;
+    text-decoration: underline;
   }
   .foot-meta .mono {
     font-size: 13px;

@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import jetbrainsMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { goatcounterCode, site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -63,23 +65,10 @@ const structuredData = {
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
 
-    <!-- Fonts: Lambda Software Design System pairing (Manrope + JetBrains Mono).
-         Loaded non-blocking (print-media swap trick) so first paint doesn't wait
-         on Google Fonts; noscript covers the no-JS case. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      />
-    </noscript>
+    {/* Self-hosted fonts, declared in global.css. Preloaded so they are
+         usually ready by first paint. */}
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -102,6 +91,17 @@ const structuredData = {
       set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
       is:inline
     />
+
+    {/* Analytics: self-hosted copy of GoatCounter's count.js. Async and
+         standalone; nothing on the page may depend on it having loaded. */}
+    {goatcounterCode && (
+      <script
+        is:inline
+        async
+        src={`${import.meta.env.BASE_URL}count.js`}
+        data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`}
+      />
+    )}
   </head>
   <body>
     <slot />
