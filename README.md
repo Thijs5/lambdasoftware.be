@@ -70,11 +70,16 @@ analytics is unavailable. It runs alongside type checks on pull requests targeti
 pinned Playwright version note in `.github/workflows/deploy.yml` before bumping
 `@playwright/test`.
 
-The dependency update uses Astro 7.4.1, Astro Check 0.9.11, Playwright 1.64.1
+The dependency update uses Astro 7.5.2, Astro Check 0.9.12, Playwright 1.66.0
 and TypeScript 6.0.3. TypeScript stays on the newest compatible major supported
 by Astro Check. The Playwright CI image must match the installed test version;
 refresh and review desktop and mobile screenshots after intentional copy or
 browser changes, then run the suite against those baselines before deploying.
+
+The `overrides` entry in `package.json` keeps `@emnapi/core` and `@emnapi/runtime`
+on the same version. Without it npm mixes 2.x and 1.x after the Astro 7.5 update
+and `npm run check` fails with "convertToTsx is not a function". Try removing it
+on the next Astro or Astro Check update.
 
 ## Dependency updates
 
