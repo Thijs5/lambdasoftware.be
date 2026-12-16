@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Brussels",
+  "schedule": ["* 0-5 * * 1"],
+  "prConcurrentLimit": 5,
+  "automerge": false,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "prCreation": "immediate",
+    "groupName": null
+  },
+  "packageRules": [
+    {
+      "matchPackageNames": ["astro", "@astrojs/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Astro and integrations"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-tags", "github-releases"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchPackageNames": ["node", "library/node"],
+      "groupName": "Node.js runtime"
+    },
+    {
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "Playwright and browser image"
+    },
+    {
+      "matchPackageNames": ["@playwright/test"],
+      "rangeStrategy": "pin"
+    }
+  ]
+}

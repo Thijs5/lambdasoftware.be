@@ -47,8 +47,8 @@ Design decisions and the brand-sheet rating live in `DESIGN.md`.
 
 `e2e/` holds a Playwright suite that checks the homepage renders correctly (visual
 regression against committed screenshots) and that the SEO endpoints (sitemap,
-robots.txt, llms.txt) respond as expected. It runs on every push as a required step
-before deploy, so a broken build or a visual regression blocks the release. See the
+robots.txt, llms.txt) respond as expected. It runs alongside type checks on pull requests targeting
+`main` and before deployment, so a broken build or a visual regression blocks the release. See the
 pinned Playwright version note in `.github/workflows/deploy.yml` before bumping
 `@playwright/test`.
 
@@ -57,6 +57,17 @@ and TypeScript 6.0.3. TypeScript stays on the newest compatible major supported
 by Astro Check. The Playwright CI image must match the installed test version;
 refresh and review desktop and mobile screenshots after intentional copy or
 browser changes, then run the suite against those baselines before deploying.
+
+## Dependency updates
+
+The Renovate GitHub App needs access to this repository. On the default branch,
+`renovate.json` schedules routine updates on Mondays from midnight to 06:00
+Brussels time with up to five concurrent PRs. Security fixes based on GitHub
+alerts can open at any time. Review and merge manually.
+
+Related Astro and Actions minor and patch updates are grouped. Keep the
+Playwright test package and CI browser image together, and align Node versions
+across `.nvmrc` and Docker. Pull requests run read-only checks without deploying.
 
 ## Deploy (KonsoleH + GitHub Pages, lambdasoftware.be)
 
