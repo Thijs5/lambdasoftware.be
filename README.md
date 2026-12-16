@@ -39,13 +39,12 @@ suite needs browsers that this image doesn't include.
 
 ## Edit the content
 
-Everything visible is in `src/data/site.ts`: copy, email, offerings, the "available
-for work" toggle. Lines marked `// EDIT` are placeholders.
+English is served at `/`, French at `/fr/` and Dutch at `/nl/`. Edit the copy and shared contact details in `src/data/site.ts`. The header and footer links switch languages without JavaScript. The crawler summary stays in English.
 
 Structure and styling:
 
 - `src/styles/global.css` design tokens (from `docs/brand-sheet.png`) and base styles
-- `src/pages/index.astro` the page sections and their scoped CSS
+- `src/pages/[...lang].astro` the page sections and their scoped CSS
 - `src/pages/llms.txt.ts` machine-readable summary for AI crawlers
 - `src/components/Logo.astro` the mark (inline SVG) and wordmark
 - `src/layouts/Base.astro` `<head>`, meta, Open Graph, structured data

@@ -2,13 +2,14 @@
 import '../styles/global.css';
 import jetbrainsMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
-import { goatcounterCode, site } from '../data/site';
+import { goatcounterCode, pages, type LocalizedSite } from '../data/site';
 
 interface Props {
+  site: LocalizedSite;
   title?: string;
   description?: string;
 }
-const { title = site.meta.title, description = site.meta.description } = Astro.props;
+const { site, title = site.meta.title, description = site.meta.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(site.meta.ogImage, Astro.site);
 
@@ -26,12 +27,12 @@ const structuredData = {
     '@type': 'Person',
     name: site.owner,
     email: site.email,
-    jobTitle: 'Freelance fullstack software developer',
+    jobTitle: site.job,
     sameAs: [site.contact.linkedin],
   },
   areaServed: {
     '@type': 'Country',
-    name: 'Belgium',
+    name: site.country,
   },
   address: {
     '@type': 'PostalAddress',
@@ -50,13 +51,17 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={site.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {pages.map(page => (
+      <link rel="alternate" hreflang={page.lang} href={new URL(page.path, Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={Astro.site} />
 
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon-32.png`} type="image/png" sizes="32x32" />
@@ -72,7 +77,7 @@ const structuredData = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={site.locale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

@@ -5,7 +5,7 @@ import { test, expect, type Page } from '@playwright/test';
 //
 // prefers-reduced-motion is emulated because the page's own terminal
 // type-in effect and blinking cursor are skipped entirely in that mode
-// (see src/pages/index.astro) — without it, the screenshot would be racy
+// (see src/pages/[...lang].astro) — without it, the screenshot would be racy
 // against a JS-driven typing animation and an infinite CSS blink.
 //
 // First run for a given snapshot name/viewport: no baseline exists yet, so
@@ -60,7 +60,7 @@ test('homepage loads nothing from other origins', async ({ page, baseURL }) => {
 });
 
 test.describe('mobile viewport', () => {
-  // Narrower than both CSS breakpoints (34rem / 55rem) in index.astro so a
+  // Narrower than both CSS breakpoints (44rem / 55rem) in [...lang].astro so a
   // dependency bump that breaks the responsive layout shows up here even
   // when the desktop screenshot looks fine.
   test.use({ viewport: { width: 390, height: 844 } });
