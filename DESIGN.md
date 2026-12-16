@@ -51,7 +51,7 @@ section backgrounds, above the 4.5:1 that WCAG AA asks for.
 
 ### Type
 
-Manrope for headings and text, JetBrains Mono for the wordmark, service numbers,
+Manrope for headings and text, JetBrains Mono for the wordmark,
 VAT number and terminal. System fonts are the fallback.
 
 | Element | Size | Weight |
@@ -79,10 +79,17 @@ On phones, place the two link columns between the brand and legal details.
 The “Discuss your project” button opens an email draft. Its envelope icon distinguishes
 it from the Contact navigation link, which scrolls to the contact details.
 
-## Services on mobile
+## Services
+
+Use a single 16px dot grid across the section. The dots gain contrast near
+the pointer and show faintly through the 90% opaque card backgrounds.
+Keep the icons, text and borders solid. The icons and background stay still
+with reduced motion or on touch-only devices.
+
+### Mobile
 
 Below 707px the two 320px columns, borders, gap and page gutters no longer fit.
-Use a flat list with numbers beside titles, full-width descriptions and a thin
+Use a flat list with icons beside titles, full-width descriptions and a thin
 divider between services. Keep the bordered grid at wider widths.
 
 ## Homepage introduction
@@ -101,7 +108,8 @@ and retain `#stack` for existing bookmarks.
 ## Performance choices
 
 - Astro static output, **no islands / no framework JS**. Client JS is limited to
-  the rotating headline, the terminal type-in script and the async analytics script.
+  the rotating headline, the Services pointer effect, the terminal type-in script
+  and the async analytics script.
 - `build.inlineStylesheets: 'always'` + `compressHTML`: the page is one HTML
   request with no render-blocking CSS.
 - Two web fonts (Manrope, JetBrains Mono), the one deliberate trade against the

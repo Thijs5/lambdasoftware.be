@@ -1,0 +1,97 @@
+---
+interface Props {
+  name: 'browser' | 'plugs' | 'modules' | 'workflow' | 'layers' | 'conversation';
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  width="72" height="48" viewBox="0 0 72 48" aria-hidden="true"
+  fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+>
+  {name === 'browser' && (
+    <g>
+      <rect x="14" y="7" width="40" height="30" rx="4" />
+      <path d="M14 15h40M19 11h.2M23 11h.2" />
+      <path class="accent cursor" d="m38 22 18 7-8 3 6 7-4 3-6-7-3 7Z" />
+    </g>
+  )}
+  {name === 'plugs' && (
+    <g>
+      <g class="accent plug">
+        <path d="M64 24h-9M43 15v18M43 17h5a7 7 0 0 1 0 14h-5ZM36 21h7m-7 6h7" />
+      </g>
+      <g class="socket">
+        <path d="M8 24h9M29 15v18M29 17h-5a7 7 0 0 0 0 14h5Z" />
+      </g>
+    </g>
+  )}
+  {name === 'modules' && (
+    <g>
+      <rect x="19" y="8" width="14" height="14" rx="3" />
+      <rect x="19" y="27" width="14" height="14" rx="3" />
+      <rect x="38" y="27" width="14" height="14" rx="3" />
+      <rect class="accent tile" x="38" y="8" width="14" height="14" rx="3" />
+    </g>
+  )}
+  {name === 'workflow' && (
+    <g>
+      <path d="M23 24h5q6 0 6-6t6-6h5M28 24q6 0 6 6t6 6h6" />
+      <rect x="11" y="18" width="12" height="12" rx="3" />
+      <rect x="46" y="30" width="12" height="12" rx="3" />
+      <circle class="accent" cx="52" cy="12" r="8" />
+      <path fill="none" class="check" stroke="var(--accent-text)" d="m48.5 12 2.5 2.5 4.5-5" pathLength="1" />
+    </g>
+  )}
+  {name === 'layers' && (
+    <g>
+      <path d="m14 24 22 10 22-10M14 32l22 10 22-10" />
+      <path class="accent layer" d="m14 16 22-10 22 10-22 10Z" />
+    </g>
+  )}
+  {name === 'conversation' && (
+    <g>
+      <path d="M43 21v-9a5 5 0 0 0-5-5H18a5 5 0 0 0-5 5v12a5 5 0 0 0 5 5h1v7l8-7h4M20 15h15m-15 6h7" />
+      <g class="accent reply">
+        <path d="M36 21h18a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-1v6l-8-6h-9a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z" />
+        <path stroke-width="2.5" d="M40 29.5h.1m5 0h.1m5 0h.1" />
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  svg {
+    color: var(--text-body);
+    fill: var(--card);
+  }
+  .accent {
+    stroke: var(--accent-text);
+    fill: color-mix(in srgb, var(--accent-text) 10%, var(--card));
+  }
+  .tile {
+    transform-origin: 45px 15px;
+    transform: translate(3px, -2px) rotate(15deg);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .cursor, .socket, .plug, .tile, .layer, .reply {
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :global(li:hover) .cursor { transform: translate(-5px, -4px); }
+    :global(li:hover) .socket { transform: translateX(6px); }
+    :global(li:hover) .plug { transform: translateX(-6px); }
+    :global(li:hover) .tile { transform: none; }
+    :global(li:hover) .layer { transform: translateY(-4px); }
+    :global(li:hover) .reply { transform: translate(3px, -3px); }
+    :global(li:hover) .check {
+      stroke-dasharray: 1;
+      animation: tick 460ms ease-out;
+    }
+  }
+  @keyframes tick {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+</style>

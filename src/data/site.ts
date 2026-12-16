@@ -30,31 +30,37 @@ export const site = {
     items: [
       {
         title: 'Business websites',
+        icon: 'browser',
         body:
           'Let customers see your work, request a quote or book an appointment after hours. A new website or a redesign can make those steps easy on a phone.',
       },
       {
         title: 'Software integrations',
+        icon: 'plugs',
         body:
           'Stop entering the same order twice. Connect your webshop to your accounting software so every sale creates a draft invoice ready for review.',
       },
       {
         title: 'Custom applications',
+        icon: 'modules',
         body:
           'See which jobs need attention without searching through spreadsheets. A repair shop, for example, can track parts and assign work from one screen.',
       },
       {
         title: 'Workflow automation',
+        icon: 'workflow',
         body:
           'Spend less time chasing routine tasks. Send appointment reminders automatically and get a weekly report showing which orders need follow-up.',
       },
       {
         title: 'Existing software',
+        icon: 'layers',
         body:
           'Keep the software your team knows. Fix slow screens, add missing features and roll out upgrades in stages to limit disruption.',
       },
       {
         title: 'IT consulting',
+        icon: 'conversation',
         body:
           'Find out whether a small change to your current software could save you the cost of a new system. Compare the options before committing to a build.',
       },
@@ -127,26 +133,32 @@ const french = {
     items: [
       {
         title: 'Sites web professionnels',
+        icon: 'browser' as const,
         body: 'Même après la fermeture, vos clients peuvent découvrir vos réalisations, demander un devis ou prendre rendez-vous. La création ou la refonte de votre site facilite ces démarches sur smartphone.',
       },
       {
         title: 'Intégration de logiciels',
+        icon: 'plugs' as const,
         body: 'Évitez de saisir deux fois la même commande. Reliez votre boutique en ligne à votre logiciel comptable pour que chaque vente génère un brouillon de facture à vérifier.',
       },
       {
         title: 'Applications sur mesure',
+        icon: 'modules' as const,
         body: 'Repérez les tâches prioritaires sans parcourir plusieurs feuilles de calcul. Un atelier de réparation peut par exemple suivre les pièces et répartir le travail sur un seul écran.',
       },
       {
         title: 'Automatisation des tâches',
+        icon: 'workflow' as const,
         body: 'Gagnez du temps sur les tâches répétitives. Envoyez automatiquement des rappels de rendez-vous et recevez chaque semaine la liste des commandes à suivre.',
       },
       {
         title: 'Amélioration de logiciels existants',
+        icon: 'layers' as const,
         body: 'Gardez les logiciels que votre équipe maîtrise. Accélérez l’affichage, ajoutez les fonctions manquantes et déployez les mises à jour par étapes pour limiter les interruptions.',
       },
       {
         title: 'Conseil informatique',
+        icon: 'conversation' as const,
         body: 'Une petite modification de votre logiciel actuel pourrait-elle vous éviter l’achat d’un nouveau système ? Comparez les solutions avant de lancer le développement.',
       },
     ],
@@ -193,26 +205,32 @@ const dutch = {
     items: [
       {
         title: 'Bedrijfswebsites',
+        icon: 'browser' as const,
         body: 'Laat klanten ook na de openingsuren je werk bekijken, een offerte aanvragen of een afspraak maken. Met een nieuwe of vernieuwde website kan dat ook vlot op een smartphone.',
       },
       {
         title: 'Softwarekoppelingen',
+        icon: 'plugs' as const,
         body: 'Voer dezelfde bestelling maar één keer in. Koppel je webshop aan je boekhoudpakket zodat er na elke verkoop een conceptfactuur klaarstaat om na te kijken.',
       },
       {
         title: 'Toepassingen op maat',
+        icon: 'modules' as const,
         body: 'Zie meteen welke opdrachten aandacht vragen zonder door spreadsheets te zoeken. Zo kan een herstelatelier onderdelen opvolgen en werk verdelen op één scherm.',
       },
       {
         title: 'Processen automatiseren',
+        icon: 'workflow' as const,
         body: 'Bespaar tijd op terugkerende taken. Verstuur automatisch afspraakherinneringen en ontvang wekelijks een overzicht van de bestellingen die je nog moet opvolgen.',
       },
       {
         title: 'Bestaande software',
+        icon: 'layers' as const,
         body: 'Blijf werken met de software die je team kent. Laat schermen sneller laden, voeg ontbrekende functies toe en voer updates stapsgewijs uit om hinder te beperken.',
       },
       {
         title: 'IT-advies',
+        icon: 'conversation' as const,
         body: 'Ga na of een kleine aanpassing aan je huidige software je de kosten van een nieuw systeem kan besparen. Vergelijk de mogelijkheden voor je iets laat bouwen.',
       },
     ],

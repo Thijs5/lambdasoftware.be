@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
 import Logo from '../components/Logo.astro';
 import { goatcounterCode, pages, type LocalizedSite } from '../data/site';
 
@@ -67,14 +68,15 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 
     <!-- Services -->
     <section class="band" id="services" aria-labelledby="services-title">
+      <div class="dots" aria-hidden="true"></div>
       <div class="wrap">
         <h2 id="services-title">{site.services.heading}</h2>
         <ul class="grid" role="list">
           {
-            site.services.items.map((s, i) => (
+            site.services.items.map((s) => (
               <li>
-                <span class="idx">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{s.title}</h3>
+                <ServiceIcon name={s.icon} />
                 <p>{s.body}</p>
               </li>
             ))
@@ -335,9 +337,36 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 
   /* Services */
   .band {
+    position: relative;
+    isolation: isolate;
     padding-block: var(--space-24);
     border-top: 1px solid var(--border);
     background: var(--bg-band);
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--border);
+    mask: radial-gradient(circle, black 0.9px, transparent 1.3px) center / 16px 16px;
+  }
+  @media (width >= 707px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .dots::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      /* Viewport coordinates keep the highlight under the pointer while scrolling. */
+      background: radial-gradient(
+        circle 300px at var(--pointer, -300px -300px),
+        light-dark(var(--text-muted), white), 32%, transparent
+      ) fixed;
+      opacity: 0;
+      transition: opacity 240ms ease;
+    }
+    .band:hover .dots::after {
+      opacity: 1;
+    }
   }
   .grid {
     list-style: none;
@@ -347,26 +376,29 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
     /* min width tuned so 6 items resolve to 3+3 columns, not an awkward 4+2 */
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 1px;
-    background: var(--border);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
   }
   .grid li {
-    background: var(--card);
-    padding: 26px 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    /* Fill the grid gaps without blocking the dots beneath the cards. */
+    box-shadow: 0 0 0 1px var(--border);
+    padding: var(--space-6);
   }
-  .idx {
-    display: block;
-    font: 500 12px/1 var(--mono);
-    letter-spacing: 0.04em;
-    color: var(--accent-text);
+  .grid :global(svg) {
+    margin-block: -6px;
   }
   .grid h3 {
     font: 700 17px/1.3 var(--sans);
-    margin: 14px 0 8px;
   }
   .grid p {
+    grid-column: 1 / -1;
     font-size: 14.5px;
     line-height: 1.6;
     color: var(--text-muted);
@@ -374,30 +406,31 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 
   /* Below two columns, use the page gutters for the service list. */
   @media (width < 707px) {
+    /* Fade out the dots above the mobile list. */
+    .dots {
+      height: 116px;
+      background: linear-gradient(var(--border) 60%, transparent);
+    }
     .grid {
       margin-top: var(--space-6);
       border: 0;
       border-radius: 0;
-      background: transparent;
+      overflow: visible;
       gap: var(--space-6);
     }
     .grid li {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: baseline;
-      gap: var(--space-2) var(--space-3);
       padding: 0;
       background: transparent;
+      box-shadow: none;
     }
     .grid li + li {
       border-top: 1px solid var(--border);
       padding-top: var(--space-6);
     }
-    .grid h3 {
-      margin: 0;
-    }
-    .grid p {
-      grid-column: 1 / -1;
+    .grid :global(svg) {
+      width: 48px;
+      margin-block: -5px;
+      height: 32px;
     }
   }
 
@@ -631,6 +664,14 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 </style>
 
 <script>
+  const band = document.getElementById('services')!;
+  const dots = band.querySelector<HTMLElement>('.dots')!;
+  const trackPointer = matchMedia('(width >= 707px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+  band.addEventListener('pointermove', (event) => {
+    if (!trackPointer.matches || event.pointerType === 'touch') return;
+    dots.style.setProperty('--pointer', `${event.clientX}px ${event.clientY}px`);
+  });
+
   const services = document.querySelectorAll('.rotation .service');
   if (services.length > 1) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
