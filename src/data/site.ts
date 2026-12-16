@@ -1,4 +1,6 @@
 // Lead with the business problem. Keep technical detail in the consulting section.
+const city = 'Tienen';
+
 export const site = {
   name: 'lambda_software',
   owner: 'Thijs Dickmans',
@@ -72,8 +74,9 @@ export const site = {
     heading: 'Contact Lambda Software',
     body:
       'What takes up too much of your team’s time? Describe the problem or the project you have in mind. Lambda Software usually replies within two working days.',
-    location: 'Leuven/Tienen area, Belgium. Remote elsewhere, on site when it helps.',
+    city,
+    location: `${city}, Belgium. Remote elsewhere, on site when it helps.`,
     linkedin: 'https://be.linkedin.com/in/thijs-dickmans',
-    cta: 'Send an email',
+    cta: 'Discuss your project',
   },
 } as const;

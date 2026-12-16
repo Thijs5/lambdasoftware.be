@@ -1,5 +1,16 @@
 # Design notes
 
+## Footer
+
+Use one continuous background without dividers. Group the wordmark, location
+and legal details in the first column alongside navigation and contact links.
+On phones, place the two link columns between the brand and legal details.
+
+## Contact
+
+The “Discuss your project” button opens an email draft. Its envelope icon distinguishes
+it from the Contact navigation link, which scrolls to the contact details.
+
 ## Services on mobile
 
 Below 707px the two 320px columns, borders, gap and page gutters no longer fit.
@@ -16,7 +27,8 @@ Explain affordability through a small project that builds on existing tools. Avo
 Use everyday examples to explain integrations and automation. Address customers directly and refer to Lambda Software in the third person. Pair the service title with a short
 company introduction, stacking them on phones. The project link takes visitors to contact details, where a short description is enough.
 Keep consulting visible in the navigation and introduce the technical stack
-in the context of joining an existing development team.
+in the context of joining an existing development team. Link to `#consulting`
+and retain `#stack` for existing bookmarks.
 
 > **2026-09-11 update:** the site now tracks the "Lambda Software Design
 > System" (tokens, the crossed-strip mark, Manrope +

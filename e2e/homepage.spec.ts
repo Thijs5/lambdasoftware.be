@@ -61,9 +61,12 @@ test.describe('mobile viewport', () => {
 
 test('visitors can discuss a project or explore consulting', async ({ page }) => {
   await gotoHomepage(page);
-  await page.getByRole('link', { name: 'Discuss your project' }).click();
-  await expect(page.getByRole('link', { name: 'Send an email' })).toBeInViewport();
-  await page.getByRole('link', { name: 'Consulting', exact: true }).click();
+  await page.locator('.hero').getByRole('link', { name: 'Discuss your project' }).click();
+  const contact = page.locator('#contact').getByRole('link', { name: 'Discuss your project' });
+  await expect(contact).toBeInViewport();
+  await expect(contact).toHaveAttribute('href', 'mailto:hello@lambdasoftware.be');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Consulting', exact: true }).click();
+  await expect(page).toHaveURL('/#consulting');
   await expect(page.getByRole('heading', { name: 'Consulting for development teams' })).toBeInViewport();
 });
 
@@ -84,4 +87,26 @@ test('headline rotates without shifting and respects reduced motion', async ({ p
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.fastForward(3500);
   await expect(current).toHaveText('integrations.');
+});
+
+test('footer shows Tienen and links back to the top', async ({ page }) => {
+  await gotoHomepage(page);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('Tienen, Belgium');
+  for (const [name, href] of Object.entries({
+    Services: '#services',
+    Consulting: '#consulting',
+    Contact: '#contact',
+    Email: 'mailto:hello@lambdasoftware.be',
+    LinkedIn: 'https://be.linkedin.com/in/thijs-dickmans',
+  })) {
+    await expect(footer.getByRole('link', { name })).toHaveAttribute('href', href);
+  }
+  await footer.getByRole('link', { name: 'Back to top' }).click();
+  await expect(page.locator('.intro h1')).toBeInViewport();
+});
+
+test('existing stack bookmarks still reach consulting', async ({ page }) => {
+  await page.goto('/#stack');
+  await expect(page.getByRole('heading', { name: 'Consulting for development teams' })).toBeInViewport();
 });
