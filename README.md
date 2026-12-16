@@ -69,11 +69,6 @@ by Astro Check. The Playwright CI image must match the installed test version;
 refresh and review desktop and mobile screenshots after intentional copy or
 browser changes, then run the suite against those baselines before deploying.
 
-The `overrides` entry in `package.json` keeps `@emnapi/core` and `@emnapi/runtime`
-on the same version. Without it npm mixes 2.x and 1.x after the Astro 7.5 update
-and `npm run check` fails with "convertToTsx is not a function". Try removing it
-on the next Astro or Astro Check update.
-
 ## Dependency updates
 
 The Renovate GitHub App needs access to this repository. On the default branch,

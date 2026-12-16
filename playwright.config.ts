@@ -11,14 +11,10 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    // Serves the built dist/ directly with a plain static server rather
-    // than `astro preview`: Astro 7's preview command is now a lock-guarded
-    // singleton (`astro preview stop/status/logs`), and an orphaned
-    // previous run — e.g. a kill signal that didn't reach the process on
-    // Windows — leaves a stale lock that makes the next `astro preview`
-    // just print status and exit instead of serving, which crashes this
-    // webServer. sirv has no such lifecycle to fight.
-    command: 'npm run build && npx sirv dist --port 4329 --quiet',
+    // --ignore-lock: `astro preview` normally allows one instance and records
+    // it in a lock file. A run that wasn't shut down cleanly leaves a stale
+    // lock, and the next preview would then exit instead of serving.
+    command: 'npm run build && npx astro preview --ignore-lock --port 4329',
     // Placeholder code so the tested build includes analytics. count.js
     // ignores localhost, so nothing is sent unless a test opts in.
     env: { PUBLIC_GOATCOUNTER_CODE: 'e2e-test' },

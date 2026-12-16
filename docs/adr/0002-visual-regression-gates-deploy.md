@@ -20,7 +20,7 @@ by a screenshot check alone.
 `e2e/homepage.spec.ts` covers the rendered page against committed baseline
 screenshots (`e2e/homepage.spec.ts-snapshots/`); `e2e/seo-endpoints.spec.ts`
 covers the static outputs with plain HTTP checks. Both run against the built
-`dist/` output served by `sirv`, not the dev server, so what's tested is what
+`dist/` output served by `astro preview`, not the dev server, so what's tested is what
 actually ships.
 
 ## Decision
