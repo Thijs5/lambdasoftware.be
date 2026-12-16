@@ -91,7 +91,7 @@ Keep “Lambda builds” fixed and rotate the purple service line every 3.5 seco
 Reserve the same space for every phrase, including room for descenders. Use a static
 heading for reduced motion. The leftmost terminal dot echoes the purple line.
 
-Explain affordability through a small project that builds on existing tools. Avoid promising a specific saving.
+Use a second paragraph above the project link to explain how a small improvement to existing tools can make custom software more affordable. Avoid promising a specific saving.
 Use everyday examples to explain integrations and automation. Address customers directly and refer to Lambda Software in the third person. Pair the service title with a short
 company introduction, stacking them on phones. The project link takes visitors to contact details, where a short description is enough.
 Keep consulting visible in the navigation and introduce the technical stack
