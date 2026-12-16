@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
+    "dev": "docker compose up --build",
+    "dev:astro": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

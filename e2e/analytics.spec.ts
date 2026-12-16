@@ -27,7 +27,7 @@ async function expectWorkingPage(page: Page) {
   await expect(page.locator('.term-cursor')).toBeAttached();
   await expect(page.locator('#term-rows')).toBeVisible({ timeout: 10_000 });
 
-  const emailButton = page.getByRole('link', { name: 'Email me' });
+  const emailButton = page.locator('#contact').getByRole('link', { name: 'Discuss your project' });
   await expect(emailButton).toHaveAttribute('href', /^mailto:/);
   // Cancel only the navigation, so no mail client opens.
   await page.evaluate(() =>
@@ -48,7 +48,7 @@ test('counts the pageview and contact clicks', async ({ page }) => {
 
   await expectWorkingPage(page);
   await page.locator('dl.direct a[href^="mailto:"]').click();
-  await page.getByRole('link', { name: /linkedin/i }).click();
+  await page.locator('dl.direct').getByRole('link', { name: /linkedin/i }).click();
 
   // Sorted: beacons sent in quick succession may arrive out of order.
   await expect

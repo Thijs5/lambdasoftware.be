@@ -1,44 +1,17 @@
-# Local dev server with live reload, no Node/npm needed on the host:
-#   docker compose up
 services:
   dev:
-    # Keep the major version in sync with .nvmrc.
-    image: node:24-slim
+    build: .
     init: true
-    # Run as the host user so node_modules/ and .astro/ aren't root-owned.
-    # If your uid/gid isn't 1000: DOCKER_UID=$(id -u) DOCKER_GID=$(id -g) docker compose up
-    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
-    working_dir: /app
-    environment:
-      HOME: /tmp
-      NPM_CONFIG_CACHE: /var/tmp/npm
-    volumes:
-      - .:/app
-      # Downloaded packages survive `docker compose down`. Mounted on /var/tmp
-      # because it is world-writable, so the cache works for any uid.
-      - npm-cache:/var/tmp
-    # Port taken (e.g. by another worktree)? DEV_PORT=4322 docker compose up
     ports:
       - "127.0.0.1:${DEV_PORT:-4321}:4321"
-    # Only reinstall when the dependencies or Node version changed. The stamp
-    # lives in node_modules/, so deleting that folder also forces a reinstall.
-    command:
-      - sh
-      - -c
-      - |
-        set -e
-        stamp=node_modules/.docker-install-stamp
-        want=$$( (node -v; cat package.json package-lock.json) | sha256sum)
-        if [ "$$(cat $$stamp 2>/dev/null)" = "$$want" ]; then
-          echo "Dependencies unchanged, skipping install"
-        else
-          npm ci --prefer-offline --no-audit --no-fund
-          echo "$$want" > $$stamp
-        fi
-        # A previous container leaves Astro's lock behind. Its PID often exists in
-        # this container too, and Astro would then refuse to start.
-        rm -f .astro/dev.json
-        exec npm run dev -- --host 0.0.0.0
-
-volumes:
-  npm-cache:
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./astro.config.mjs:/app/astro.config.mjs:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4321/').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 30s
+      start_period: 20s
+      start_interval: 2s
+      timeout: 5s

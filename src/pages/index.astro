@@ -16,15 +16,10 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
       <a class="bar-logo" href="/" aria-label={`${site.name}, home`}>
         <Logo size={26} wordmark accent />
       </a>
-      <nav class="bar-nav">
-        <a href="#services">What I do</a>
-        <a href="#stack">Stack</a>
-        <a class="btn btn--sm btn--accent" href="#contact">
-          <span class="btn-label">Get in touch</span>
-          <svg class="btn-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
+      <nav class="bar-nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#consulting">Consulting</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -32,10 +27,22 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
   <main id="main">
     <!-- Hero -->
     <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">{site.hero.eyebrow}</p>
-        <h1>{site.hero.title}</h1>
-        <p class="lede">{site.hero.body}</p>
+      <div class="wrap intro">
+        <div class="headline">
+          <h1>
+            {site.hero.title}
+            <span class="visually-hidden">{new Intl.ListFormat('en').format(site.hero.services)}.</span>
+            <span class="rotation" aria-hidden="true">
+              {site.hero.services.map((service, index) => (
+                <span class:list={['service', { current: index === 0 }]}>{service}.</span>
+              ))}
+            </span>
+          </h1>
+        </div>
+        <div>
+          <p class="lede">{site.hero.body}</p>
+          <a class="project-link" href="#contact">{site.hero.cta} <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
 
@@ -43,7 +50,6 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
     <section class="band" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <h2 id="services-title">{site.services.heading}</h2>
-        <p class="section-lede">{site.services.lede}</p>
         <ul class="grid" role="list">
           {
             site.services.items.map((s, i) => (
@@ -59,12 +65,12 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
     </section>
 
     <!-- Tech stack -->
-    <section class="stack" id="stack" aria-labelledby="stack-title">
-      <div class="wrap">
-        <h2 id="stack-title">{site.stack.heading}</h2>
+    <section class="stack" id="consulting" aria-labelledby="consulting-title">
+      <div class="wrap" id="stack">
+        <h2 id="consulting-title">{site.stack.heading}</h2>
         <p class="section-lede">{site.stack.lede}</p>
         <div class="term" role="img" aria-label={`Stack: ${site.stack.rows.map((r) => `${r.label}: ${r.items.join(', ')}`).join('; ')}`}>
-          <div class="term-chrome" aria-hidden="true"><span></span><span></span><span class="dot-accent"></span></div>
+          <div class="term-chrome" aria-hidden="true"><span class="dot-accent"></span><span></span><span></span></div>
           <div class="term-body" aria-hidden="true" id="term-body">
             <pre class="term-cmd"><span class="c-punct">$</span> <span id="term-typed">lambda --stack</span></pre>
             <div class="term-rows" id="term-rows">
@@ -104,10 +110,11 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
             </dd>
           </dl>
           <a class="btn btn--accent contact-btn" href={mailto} data-goatcounter-click="email-button">
-            {site.contact.cta}
-            <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+              <path d="m3 6 9 7 9-7" />
             </svg>
+            {site.contact.cta}
           </a>
         </div>
       </div>
@@ -116,10 +123,41 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 
   <footer class="foot">
     <div class="wrap foot-inner">
-      <Logo size={26} wordmark variant="onDark" accent />
-      <p class="foot-meta">&copy; {year} Lambda Software · <span class="mono">{site.vatNote}</span></p>
+      <div class="foot-brand">
+        <Logo size={26} wordmark accent />
+        <p>{site.contact.city}, Belgium</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#consulting">Consulting</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="foot-links">
+        <a href={mailto}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+            <path d="m3 6 9 7 9-7" />
+          </svg>
+          Email
+        </a>
+        <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M7.5 10.5v6M7.5 7.5h.01M11.5 10.5v6m0-3.5a2.5 2.5 0 0 1 5 0v3.5" />
+          </svg>
+          LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a href="#top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
+          Back to top
+        </a>
+      </div>
+      <div class="foot-legal">
+        <p>&copy; {year} Lambda Software</p>
+        <span class="mono">{site.vatNote}</span>
+      </div>
       {goatcounterCode && (
-        <p class="foot-meta">
+        <p class="foot-privacy">
           Visits and contact clicks are counted with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>. No cookies.
         </p>
       )}
@@ -151,80 +189,84 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
     align-items: center;
     gap: var(--space-6);
   }
-  .bar-nav > a:not(.btn) {
+  .bar-nav > a {
     font: 500 15px/1 var(--sans);
     color: var(--text-body);
     text-decoration: none;
   }
-  .bar-nav > a:not(.btn):hover {
+  .bar-nav > a:hover {
     color: var(--ink);
   }
-  .bar-nav > a.btn {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* Btn icon: nudges right on hover, echoing the .btn's own transition. */
-  :global(.btn-icon) {
-    flex: none;
-    transition: transform 0.14s cubic-bezier(0.2, 0.6, 0.25, 1);
-  }
-  :global(.btn:hover .btn-icon) {
-    transform: translateX(2px);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :global(.btn-icon) {
-      transition: none;
-    }
+  .bar-nav > a:last-child,
+  .project-link {
+    color: var(--accent-text);
+    font-weight: 600;
   }
   @media (max-width: 34rem) {
-    .bar-nav > a:not(.btn) {
+    .bar-nav > a:not(:last-child) {
       display: none;
     }
-    .bar-inner {
-      gap: var(--space-3);
-    }
-  }
-  /* Below this, the full label no longer fits next to the wordmark on one
-     line — collapse the CTA to its icon instead of wrapping the header.
-     The label stays in the DOM (visually hidden, not display:none) so the
-     accessible name is unchanged. */
-  @media (max-width: 25rem) {
-    .bar-nav > a.btn {
-      width: 38px;
-      padding: 0;
-    }
-    .bar-nav .btn-label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-  }
-  @media (max-width: 19rem) {
     .bar-inner {
       gap: var(--space-1);
     }
   }
 
-  /* Hero */
-  .hero {
+  .intro {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: var(--space-8);
     padding-block: clamp(3rem, 8vw, 6rem);
   }
-  .hero h1 {
-    font: 800 clamp(34px, 4.4vw, 56px) / 1.08 var(--sans);
-    max-width: 20ch;
-    margin: 18px 0 20px;
-    text-wrap: balance;
+  .headline {
+    container-type: inline-size;
+  }
+  .intro h1 {
+    font: 700 min(11.8cqi, 64px) / 1.12 var(--sans);
+    letter-spacing: -0.045em;
+  }
+  .rotation {
+    /* Leave room for descenders without moving the content below. */
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+    display: grid;
+    overflow: hidden;
+    color: var(--accent-text);
+  }
+  .service {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .service.current {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rotation:has(.previous) .service.current { animation: enter 440ms ease-out; }
+    .service.previous { animation: leave 340ms ease-in; }
+  }
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(85%); }
+  }
+  @keyframes leave {
+    from { opacity: 1; }
+    to { opacity: 0; transform: translateY(-85%); }
   }
   .lede {
     font-size: 18px;
-    max-width: 54ch;
+    max-width: 44ch;
+  }
+  .project-link {
+    display: inline-block;
+    margin-top: var(--space-6);
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 48rem) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
   }
 
   /* Section heading */
@@ -274,6 +316,35 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
     font-size: 14.5px;
     line-height: 1.6;
     color: var(--text-muted);
+  }
+
+  /* Below two columns, use the page gutters for the service list. */
+  @media (width < 707px) {
+    .grid {
+      margin-top: var(--space-6);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      gap: var(--space-6);
+    }
+    .grid li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      gap: var(--space-2) var(--space-3);
+      padding: 0;
+      background: transparent;
+    }
+    .grid li + li {
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-6);
+    }
+    .grid h3 {
+      margin: 0;
+    }
+    .grid p {
+      grid-column: 1 / -1;
+    }
   }
 
   /* Tech stack */
@@ -405,27 +476,82 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 
   /* Footer */
   .foot {
-    background: #0a0a0a;
-    color: #94a3b8;
-    padding-block: var(--space-12);
-    border-top: 1px solid var(--border);
+    background: var(--bg-band);
+    color: var(--text-muted);
+    font-size: 15px;
   }
   .foot-inner {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-1) var(--space-8);
+    padding-block: var(--space-12);
+  }
+  .foot-brand p {
+    margin-top: var(--space-2);
+    font-size: 14px;
+  }
+  .foot-legal {
+    grid-column: 1;
+    font-size: 13px;
+  }
+  .foot nav, .foot-links {
+    grid-row: 1 / 3;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+  .foot nav { grid-column: 2; }
+  .foot-links { grid-column: 3; }
+  .foot a {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
+    gap: var(--space-2);
+    color: var(--text-body);
+    font-weight: 500;
   }
-  .foot-meta {
-    font-size: 13.5px;
+  .foot a:hover, .foot a:focus-visible {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  .foot-meta a {
+  .foot-privacy {
+    grid-column: 1 / -1;
+    margin-top: var(--space-4);
+    font-size: 13px;
+  }
+  .foot .foot-privacy a {
+    display: inline;
     color: inherit;
     text-decoration: underline;
   }
-  .foot-meta .mono {
-    font-size: 13px;
+  .foot a svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent-text);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  @media (max-width: 44rem) {
+    .foot-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      padding-block: var(--space-8);
+    }
+    .foot-brand, .foot-legal {
+      grid-column: 1 / -1;
+    }
+    .foot nav, .foot-links {
+      grid-area: auto;
+    }
+    .foot-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-4);
+      font-size: 12px;
+    }
   }
 
   @media (max-width: 55rem) {
@@ -440,6 +566,28 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 </style>
 
 <script>
+  const services = document.querySelectorAll('.rotation .service');
+  if (services.length > 1) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer: number | undefined;
+    const advance = () => {
+      if (reduced.matches) return;
+      services[(index + services.length - 1) % services.length].classList.remove('previous');
+      services[index].classList.replace('current', 'previous');
+      index = (index + 1) % services.length;
+      services[index].classList.add('current');
+    };
+    const sync = () => {
+      window.clearInterval(timer);
+      if (!reduced.matches) {
+        timer = window.setInterval(advance, 3500);
+      }
+    };
+    reduced.addEventListener('change', sync);
+    sync();
+  }
+
   // Terminal type-in: plays once, the first time the stack block scrolls into
   // view. Types the command, then reveals the (already-rendered) output.
   // Skipped entirely for prefers-reduced-motion — the static text just shows.

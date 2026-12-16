@@ -175,13 +175,6 @@ svg {
   font-family: var(--mono);
 }
 
-.eyebrow {
-  font: 600 12px/1.2 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 /* Brand wordmark: mono, with the shortened + raised accent underscore
    rebuilt as a bar so it stays crisp at any size. */
 .wordmark {

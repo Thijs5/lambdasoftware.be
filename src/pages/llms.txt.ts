@@ -15,8 +15,8 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
 > ${site.meta.description}
 
 ## About
-- Name: ${site.owner}
-- Business: Lambda Software (${site.name}), freelance / sole proprietor
+- Founder: ${site.owner}
+- Business: Lambda Software (${site.name})
 - Location: ${site.contact.location}
 - Email: ${site.email}
 - LinkedIn: ${site.contact.linkedin}

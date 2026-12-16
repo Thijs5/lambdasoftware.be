@@ -10,34 +10,27 @@ Single-page site for **Thijs Dickmans** / lambda_software. Built with Astro, sta
 output, no framework JavaScript, and the CSS inlined into the HTML so nothing
 of ours blocks rendering.
 
-## Develop
+## Develop with Docker Compose
 
-```bash
-nvm use          # Node 24
-npm install
-npm run dev       # http://localhost:4321
-```
+Run `docker compose up --build` and open [the preview](http://127.0.0.1:4321/).
+Docker installs dependencies inside the image. Edits to `src/` and `public/`
+reload live. Restart with the same command after dependency changes.
+Use `docker compose down` to remove the preview. Set `DEV_PORT` to override 4321.
 
-Or with only Docker, no local Node/npm needed:
+Orca's `orca.yaml` setup hook starts the preview in the background on a free
+loopback port for each new workspace when shared hooks are enabled. The setup
+output prints the URL. Run `docker compose port dev 4321` to find it again.
+The archive hook runs `docker compose down`.
 
-```bash
-docker compose up                        # http://localhost:4321, live reload
-docker compose exec dev npm run check    # run any script in the container
-docker compose down
-```
+For host-side checks and tests, use Node 24 and `npm ci`. Playwright serves
+the production build separately on port 4329.
 
-If port 4321 is taken, for example by another worktree, pick another one:
-`DEV_PORT=4322 docker compose up`.
-
-Dependencies are installed on the first start and again only when `package.json`,
-the lockfile or the Node version changes; run `docker compose restart` after
-changing them. Downloads are cached in a Docker volume, which
-`docker compose down -v` clears. The e2e suite needs browsers that this image
-doesn't include.
+To run a script in the container: `docker compose exec dev npm run check`. The e2e
+suite needs browsers that this image doesn't include.
 
 | Command                  | Does                                          |
 | ------------------------ | ---------------------------------------------- |
-| `npm run dev`             | Dev server with HMR                           |
+| `npm run dev`             | Docker Compose preview with live reload       |
 | `npm run build`           | Static build into `dist/`                    |
 | `npm run preview`         | Serve the built `dist/` locally               |
 | `npm run check`           | Type-check `.astro` / `.ts`                    |
