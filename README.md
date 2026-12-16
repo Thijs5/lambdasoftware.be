@@ -18,6 +18,23 @@ npm install
 npm run dev       # http://localhost:4321
 ```
 
+Or with only Docker, no local Node/npm needed:
+
+```bash
+docker compose up                        # http://localhost:4321, live reload
+docker compose exec dev npm run check    # run any script in the container
+docker compose down
+```
+
+If port 4321 is taken, for example by another worktree, pick another one:
+`DEV_PORT=4322 docker compose up`.
+
+Dependencies are installed on the first start and again only when `package.json`,
+the lockfile or the Node version changes; run `docker compose restart` after
+changing them. Downloads are cached in a Docker volume, which
+`docker compose down -v` clears. The e2e suite needs browsers that this image
+doesn't include.
+
 | Command                  | Does                                          |
 | ------------------------ | ---------------------------------------------- |
 | `npm run dev`             | Dev server with HMR                           |
