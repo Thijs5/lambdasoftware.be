@@ -62,7 +62,7 @@ browser changes, then run the suite against those baselines before deploying.
 
 The Renovate GitHub App needs access to this repository. On the default branch,
 `renovate.json` schedules routine updates on Mondays from midnight to 06:00
-Brussels time with up to five concurrent PRs. Security fixes based on GitHub
+Brussels time with no cap on concurrent PRs. Security fixes based on GitHub
 alerts can open at any time. Review and merge manually.
 
 Related Astro and Actions minor and patch updates are grouped. Keep the
