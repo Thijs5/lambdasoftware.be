@@ -16,17 +16,17 @@ name: Deploy to KonsoleH + GitHub Pages (lambdasoftware.be)
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 # Never run two deploys at once; let an in-flight deploy finish.
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   e2e:
@@ -48,6 +48,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Type-check
+        run: npm run check
+
       - name: Run e2e visual regression tests
         run: npm run test:e2e
 
@@ -60,6 +63,11 @@ jobs:
           retention-days: 14
 
   build-and-deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     needs: e2e
     runs-on: ubuntu-latest
     steps:
@@ -74,9 +82,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Type-check
-        run: npm run check
 
       - name: Build with Astro
         run: npm run build
@@ -98,6 +103,9 @@ jobs:
           path: ./dist
 
   deploy-pages:
+    permissions:
+      pages: write
+      id-token: write
     needs: build-and-deploy
     runs-on: ubuntu-latest
     environment:
