@@ -70,48 +70,22 @@ Related Astro and Actions minor and patch updates are grouped. Keep the
 Playwright test package and CI browser image together, and align Node versions
 across `.nvmrc` and Docker. Pull requests run read-only checks without deploying.
 
-## Deploy (KonsoleH + GitHub Pages, lambdasoftware.be)
+## Deploy (GitHub Pages, lambdasoftware.be)
 
-**Temporary dual-deploy** — see
-`docs/adr/0004-migrate-hosting-to-github-pages.md`: KonsoleH has no working
-HTTPS for this domain (no SSL certificate installed), so the site is moving
-to GitHub Pages, which issues one automatically. Once DNS is repointed at
-Pages and HTTPS is confirmed working there, the SFTP step and its
-secrets/variables below get removed and this section gets rewritten for
-Pages only.
+Every push to `main` runs `.github/workflows/deploy.yml`: it type-checks, runs
+the e2e suite, builds the site with Astro and publishes `dist/` to GitHub Pages.
 
-Every push to `main` runs `.github/workflows/deploy.yml`: it runs the e2e suite,
-type-checks and builds the site with Astro, then:
-
-- pushes the contents of `dist/` to the KonsoleH webspace over SFTP, and
-- publishes the same `dist/` to GitHub Pages.
-
-Plain static files, no runtime needed on either target. The custom domain for
-Pages comes from `public/CNAME`, copied into `dist/` by the build.
+The custom domain comes from `public/CNAME`, copied into `dist/` by the build.
+See `docs/adr/0004-migrate-hosting-to-github-pages.md` for why it is hosted there.
 
 One-time setup:
 
-**Repo Settings → Pages → Build and deployment → Source: "GitHub Actions"**
-(this repo must be public — GitHub Pages' free tier requires it for a
-public custom domain).
-
-**Repo Settings → Secrets and variables → Actions**:
-
-Secrets tab:
-
-| Secret          | Value              |
-| --------------- | ------------------ |
-| `SFTP_USERNAME` | FTP/SFTP username  |
-| `SFTP_PASSWORD` | FTP/SFTP password  |
-
-Variables tab:
-
-| Variable           | Value                                                     |
-| ------------------ | ---------------------------------------------------------- |
-| `SFTP_HOST`        | host from the KonsoleH FTP/SFTP panel                      |
-| `SFTP_PORT`        | usually `22`                                               |
-| `SFTP_REMOTE_PATH` | webspace folder that serves the domain (e.g. `/httpdocs`)  |
-| `GOATCOUNTER_CODE` | optional; `MYCODE` from `MYCODE.goatcounter.com`. Unset = no analytics |
+- **Repo Settings → Pages → Build and deployment → Source: "GitHub Actions"**
+  (this repo must be public — GitHub Pages' free tier requires it for a
+  public custom domain).
+- Optional: **Repo Settings → Secrets and variables → Actions → Variables**: set
+  `GOATCOUNTER_CODE` to the `MYCODE` from `MYCODE.goatcounter.com`. Unset = no
+  analytics.
 
 ## Analytics
 

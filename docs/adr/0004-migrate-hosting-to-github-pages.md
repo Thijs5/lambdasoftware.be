@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted
+Accepted. Cutover completed 2026-12-16: DNS points at GitHub Pages, HTTPS is
+enforced, and the SFTP step has been removed.
 
 ## Context
 

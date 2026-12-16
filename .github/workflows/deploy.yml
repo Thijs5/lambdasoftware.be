@@ -1,18 +1,9 @@
-name: Deploy to KonsoleH + GitHub Pages (lambdasoftware.be)
+name: Deploy to GitHub Pages (lambdasoftware.be)
 
-# One-time setup: repo Settings -> Secrets and variables -> Actions.
-#   Secrets:   SFTP_USERNAME, SFTP_PASSWORD
-#   Variables: SFTP_HOST, SFTP_PORT, SFTP_REMOTE_PATH
-#   Optional:  GOATCOUNTER_CODE variable (turns on analytics, see ADR 5)
-#
-# GitHub Pages also needs: repo Settings -> Pages -> Build and deployment ->
-# Source: "GitHub Actions" (one-time, one click).
-#
-# TEMPORARY dual-deploy during the move off KonsoleH: this pushes to both
-# targets so DNS can be cut over to Pages with no downtime window. Once
-# lambdasoftware.be's DNS points at GitHub Pages and HTTPS is confirmed
-# working there, delete the SFTP step and the KonsoleH secrets/variables.
-# See docs/adr/0004-migrate-hosting-to-github-pages.md.
+# One-time setup:
+#   Repo Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+#   Optional: Settings -> Secrets and variables -> Actions -> Variables:
+#   GOATCOUNTER_CODE (turns on analytics, see ADR 5).
 
 on:
   push:
@@ -89,17 +80,6 @@ jobs:
         env:
           # Empty/unset = the site is built without analytics.
           PUBLIC_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
-
-      - name: Deploy dist/ over SFTP
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
-        with:
-          server: ${{ vars.SFTP_HOST }}
-          port: ${{ vars.SFTP_PORT }}
-          username: ${{ secrets.SFTP_USERNAME }}
-          password: ${{ secrets.SFTP_PASSWORD }}
-          local_path: './dist/*'
-          remote_path: ${{ vars.SFTP_REMOTE_PATH }}
-          sftp_only: true
 
       - name: Upload dist/ as the Pages artifact
         uses: actions/upload-pages-artifact@v3
