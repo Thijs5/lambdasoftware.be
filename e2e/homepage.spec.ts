@@ -89,6 +89,24 @@ test('visitors can discuss a project or explore consulting', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Consulting for development teams' })).toBeInViewport();
 });
 
+test('header compacts on scroll and expands at the top', async ({ page }) => {
+  await gotoHomepage(page);
+  const header = page.getByRole('banner');
+  const visibleHeight = () => header.evaluate(el => el.getBoundingClientRect().bottom);
+
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const expanded = await visibleHeight();
+    await page.evaluate(() => window.scrollTo(0, 300));
+    await expect.poll(visibleHeight).toBeLessThan(expanded);
+    for (const nav of await header.getByRole('navigation').all()) {
+      await expect(nav).toBeInViewport({ ratio: 1 });
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(visibleHeight).toBe(expanded);
+  }
+});
+
 test('headline rotates without shifting and respects reduced motion', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');

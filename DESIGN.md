@@ -72,7 +72,8 @@ VAT number and terminal. System fonts are the fallback.
 
 Use one continuous background without dividers. Group the wordmark, location
 and legal details in the first column alongside navigation and contact links.
-On phones, place the two link columns between the brand and legal details.
+On phones, keep the copyright and VAT number left-aligned near the bottom.
+Right-align only the back-to-top link on the final row.
 
 ## Contact
 

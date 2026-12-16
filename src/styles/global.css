@@ -42,6 +42,7 @@
   --font-wordmark: var(--mono);
 
   --wrap: 1120px;
+  --bar-height: 59px;
 
   /* — Semantic roles (light) — */
   --bg: #ffffff;
@@ -105,7 +106,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: var(--bar-height);
   overflow-x: clip;
 }
 

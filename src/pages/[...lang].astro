@@ -144,9 +144,11 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 
   <footer class="foot" id="footer">
     <div class="wrap foot-inner">
-      <div class="foot-brand">
-        <Logo size={26} wordmark accent />
-        <p>{site.contact.city}, {site.country}</p>
+      <div class="foot-company">
+        <div class="foot-brand">
+          <Logo size={26} wordmark accent />
+          <p>{site.contact.city}, {site.country}</p>
+        </div>
         <div class="foot-legal">
           <p>&copy; {year} Lambda Software</p>
           <span class="mono">{site.vatNote}</span>
@@ -197,19 +199,24 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
 <style>
   /* Header */
   .bar {
+    /* Let the extra space scroll away while the navigation stays pinned. */
+    display: grid;
+    align-items: center;
+    min-height: calc(var(--bar-height) + var(--space-6));
     position: sticky;
-    top: 0;
+    top: calc(-1 * var(--space-6));
     z-index: 10;
     background: var(--bar-bg);
     backdrop-filter: blur(12px);
   }
   .bar-inner {
+    position: sticky;
+    top: 0;
+    min-height: var(--bar-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-6);
-    padding-block: var(--space-6);
-    min-height: 83px; /* Keep the header height stable with the compact wordmark. */
   }
   .bar-logo {
     text-decoration: none;
@@ -635,10 +642,19 @@ const linkedinLabel = site.contact.linkedin.replace(/^https?:\/\//, '');
       gap: var(--space-6);
       padding-block: var(--space-8);
     }
-    .foot-brand, .foot-privacy, .foot-top {
+    .foot-company {
+      display: contents;
+    }
+    .foot-brand, .foot-privacy, .foot-top, .foot-legal {
       grid-column: 1 / -1;
     }
+    .foot-top {
+      order: 1;
+      justify-self: end;
+    }
     .foot-legal {
+      order: 1;
+      margin-top: 0;
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-1) var(--space-4);
