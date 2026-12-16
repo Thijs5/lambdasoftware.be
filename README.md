@@ -11,17 +11,24 @@ Single-page site for **Thijs Dickmans** / lambda_software. Built with Astro, sta
 output, zero client-side JavaScript, and the CSS inlined into the HTML so the page
 loads as one document with one request.
 
-## Develop
+## Develop with Docker Compose
 
-```bash
-nvm use          # Node 24
-npm install
-npm run dev       # http://localhost:4321
-```
+Run `docker compose up --build` and open [the preview](http://127.0.0.1:4321/).
+Docker installs dependencies inside the image. Edits to `src/` and `public/`
+reload live. Restart with the same command after dependency changes.
+Use `docker compose down` to remove the preview. Set `DEV_PORT` to override 4321.
+
+Orca's `orca.yaml` setup hook starts the preview in the background on a free
+loopback port for each new workspace when shared hooks are enabled. The setup
+output prints the URL. Run `docker compose port dev 4321` to find it again.
+The archive hook runs `docker compose down`.
+
+For host-side checks and tests, use Node 24 and `npm ci`. Playwright serves
+the production build separately on port 4329.
 
 | Command                  | Does                                          |
 | ------------------------ | ---------------------------------------------- |
-| `npm run dev`             | Dev server with HMR                           |
+| `npm run dev`             | Docker Compose preview with live reload                           |
 | `npm run build`           | Static build into `dist/`                    |
 | `npm run preview`         | Serve the built `dist/` locally               |
 | `npm run check`           | Type-check `.astro` / `.ts`                    |

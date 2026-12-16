@@ -1,12 +1,22 @@
 # Design notes
 
+## Services on mobile
+
+Below 707px the two 320px columns, borders, gap and page gutters no longer fit.
+Use a flat list with numbers beside titles, full-width descriptions and a thin
+divider between services. Keep the bordered grid at wider widths.
+
 ## Homepage introduction
 
-The hero leads with the work offered: web applications built around a client's
-business. The supporting text covers new applications and existing systems,
-names the core stack, and explains how Thijs helps development teams focus on
-business priorities. Keep this introduction plain and specific, without slogans
-or deployment jargon.
+Keep “Lambda builds” fixed and rotate the purple service line every 3.5 seconds.
+Reserve the same space for every phrase, including room for descenders. Use a static
+heading for reduced motion. The leftmost terminal dot echoes the purple line.
+
+Explain affordability through a small project that builds on existing tools. Avoid promising a specific saving.
+Use everyday examples to explain integrations and automation. Address customers directly and refer to Lambda Software in the third person. Pair the service title with a short
+company introduction, stacking them on phones. The project link takes visitors to contact details, where a short description is enough.
+Keep consulting visible in the navigation and introduce the technical stack
+in the context of joining an existing development team.
 
 > **2026-09-11 update:** the site now tracks the "Lambda Software Design
 > System" (tokens, the crossed-strip mark, Manrope +

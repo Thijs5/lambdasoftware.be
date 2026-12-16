@@ -1,10 +1,4 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// All page copy lives here. Edit the strings, rebuild, done.
-// Voice follows the Lambda Software Design System: engineer to engineer,
-// state the mechanism then the benefit, no hype adjectives.
-// Lines marked  // EDIT  are placeholders. Replace with real detail.
-// ─────────────────────────────────────────────────────────────────────────────
-
+// Lead with the business problem. Keep technical detail in the consulting section.
 export const site = {
   name: 'lambda_software',
   owner: 'Thijs Dickmans',
@@ -12,60 +6,60 @@ export const site = {
   vatNote: 'BE0793.141.482',
 
   meta: {
-    title: 'Lambda Software | Thijs Dickmans, freelance software developer',
+    title: 'Lambda Software | Websites, integrations & custom software',
     description:
-      'Thijs Dickmans, freelance fullstack software developer. .NET, TypeScript and SQL Server. Available for project work and for joining existing teams.',
-    ogImage: '/og.png', // 1200x630, generated from the brand system — see public/og.png
+      'Lambda Software helps small and medium-sized businesses in Belgium take bookings online, cut manual work and connect existing tools with custom software.',
+    ogImage: '/og.png',
   },
 
   hero: {
-    eyebrow: 'Freelance software developer · Belgium',
-    title: 'Web applications, built around your business.',
+    title: 'Lambda builds',
+    services: ['websites', 'custom software', 'integrations', 'internal tools', 'automations'],
     body:
-      'I build custom web applications and help teams improve existing systems, working with .NET, TypeScript and SQL Server. I also help development teams stay focused on what matters to your business.',
+      'Make it easier for customers to book online and give your team less paperwork. Custom software can be more affordable than you think, especially when a small addition to your existing tools is all you need.',
+    cta: 'Discuss your project',
   },
 
   services: {
-    heading: 'What I do',
-    lede:
-      'One engagement model: I take responsibility for the part of the system you hand me, and hand it back working.',
+    heading: 'Services',
     items: [
       {
-        title: 'Custom web applications',
+        title: 'Business websites',
         body:
-          'Line-of-business applications built from the database up, the kind that carry a real process and have to keep working for years.',
+          'Let customers see your work, request a quote or book an appointment after hours. A new website or a redesign can make those steps easy on a phone.',
       },
       {
-        title: 'Backend & API development',
+        title: 'Software integrations',
         body:
-          'Domain logic, data access and HTTP APIs in .NET. Versioned contracts and tested paths, so the clients that consume them are not surprised.',
+          'Stop entering the same order twice. Connect your webshop to your accounting software so every sale creates a draft invoice ready for review.',
       },
       {
-        title: 'Frontend development',
+        title: 'Custom applications',
         body:
-          'Typed, component-based interfaces that match the design rather than approximate it, and stay quick on the devices your users actually have.',
+          'See which jobs need attention without searching through spreadsheets. A repair shop, for example, can track parts and assign work from one screen.',
       },
       {
-        title: 'Cloud & DevOps',
+        title: 'Workflow automation',
         body:
-          'Containerised deploys, environments that resemble each other, and a pipeline that builds, tests and ships on every push.',
+          'Spend less time chasing routine tasks. Send appointment reminders automatically and get a weekly report showing which orders need follow-up.',
       },
       {
-        title: 'Legacy modernisation',
+        title: 'Existing software',
         body:
-          'Older systems moved forward in steps that keep the business running: framework upgrades, extraction, and a rewrite only where a rewrite is genuinely cheaper.',
+          'Keep the software your team knows. Fix slow screens, add missing features and roll out upgrades in stages to limit disruption.',
       },
       {
-        title: 'Integrations',
+        title: 'IT consulting',
         body:
-          'Getting two systems to agree: ERP, accounting, payment and third-party APIs, with the retries and reconciliation the happy path forgets.',
+          'Find out whether a small change to your current software could save you the cost of a new system. Compare the options before committing to a build.',
       },
     ],
   },
 
   stack: {
-    heading: 'The stack',
-    lede: 'What I reach for by default. I work in other stacks when a project already lives there.',
+    heading: 'Consulting for development teams',
+    lede:
+      'Give your team extra development capacity for a release or migration. Lambda Software can take on a .NET API, a TypeScript interface or a cloud deployment while your developers focus on the rest of the project.',
     rows: [
       { label: 'backend', items: ['.NET Framework', '.NET Core', 'ASP.NET Core', 'C#'] },
       { label: 'frontend', items: ['TypeScript', 'Angular', 'Blazor'] },
@@ -75,11 +69,11 @@ export const site = {
   },
 
   contact: {
-    heading: 'Get in touch',
+    heading: 'Contact Lambda Software',
     body:
-      "Describe the project or the gap in your team. I'll reply with an honest read on whether I'm the right fit, usually within two working days.",
+      'What takes up too much of your team’s time? Describe the problem or the project you have in mind. Lambda Software usually replies within two working days.',
     location: 'Leuven/Tienen area, Belgium. Remote elsewhere, on site when it helps.',
     linkedin: 'https://be.linkedin.com/in/thijs-dickmans',
-    cta: 'Email me',
+    cta: 'Send an email',
   },
 } as const;

@@ -1,0 +1,5 @@
+scripts:
+  setup: |
+    export DEV_PORT=0
+    docker compose up --build -d --wait && echo "Preview: http://$(docker compose port dev 4321)"
+  archive: docker compose down

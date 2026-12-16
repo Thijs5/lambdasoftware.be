@@ -58,3 +58,30 @@ test.describe('mobile viewport', () => {
     expect(consoleErrors, 'page logged console/JS errors').toEqual([]);
   });
 });
+
+test('visitors can discuss a project or explore consulting', async ({ page }) => {
+  await gotoHomepage(page);
+  await page.getByRole('link', { name: 'Discuss your project' }).click();
+  await expect(page.getByRole('link', { name: 'Send an email' })).toBeInViewport();
+  await page.getByRole('link', { name: 'Consulting', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Consulting for development teams' })).toBeInViewport();
+});
+
+test('headline rotates without shifting and respects reduced motion', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.headline button')).toHaveCount(0);
+  const current = page.locator('.rotation .current');
+  const heading = page.locator('.intro h1');
+  const initial = await heading.boundingBox();
+  await expect(current).toHaveText('websites.');
+  await page.clock.fastForward(3500);
+  await expect(current).toHaveText('custom software.');
+  expect(await heading.boundingBox()).toEqual(initial);
+  await page.clock.fastForward(3500);
+  await expect(current).toHaveText('integrations.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.fastForward(3500);
+  await expect(current).toHaveText('integrations.');
+});
