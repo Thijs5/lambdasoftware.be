@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Source of docs/brand-sheet.png. See "Brand sheet" in DESIGN.md for the export command. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>lambda_software brand sheet</title>
+<style>
+  /* Same font setup as src/styles/global.css, so the wordmark matches the site. */
+  @font-face { font-family: Manrope; font-weight: 400 800; src: url(../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2) }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400 800; src: url(../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) }
+  * { box-sizing: border-box; margin: 0 }
+  html { zoom: 2 }
+  body { width: 1536px; height: 1024px; padding: 32px; background: #fff; color: #0a0a0a; font: 400 13px/1.5 Manrope;
+         display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); grid-template-rows: 284px 176px 196px 1fr }
+  section { position: relative; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; min-width: 0; overflow: hidden }
+  h2 { font: 600 11px/1 Manrope; letter-spacing: .14em; text-transform: uppercase; color: #475569 }
+  .fill { flex: 1; display: flex; align-items: center; justify-content: center; gap: 32px }
+  .dark { background: #0a0a0a; border-color: #0a0a0a; color: #fff }
+  .dark h2 { color: #94a3b8 }
+  .note { color: #475569; text-align: center }
+  figure { text-align: center } figcaption { margin-top: 10px; color: #475569; font-size: 12px }
+
+  /* Proportions from src/components/Logo.astro: --s is its size prop. */
+  .logo { display: inline-flex; align-items: baseline; gap: .42em; font-size: var(--s) }
+  .logo svg { width: .78em; height: .78em; flex: none }
+  .word { font: 700 .8077em/1.65 "JetBrains Mono"; letter-spacing: -.02em; white-space: nowrap }
+  .word i { display: inline-block; width: .44em; height: .1em; background: #7c3aed; border-radius: 1px; position: relative; top: .07em }
+  .stacked { flex-direction: column; align-items: center; gap: .1em } .stacked svg { width: 1.7em; height: 1.7em }
+  svg { display: block; --shade: #2e1065; color: #7c3aed }
+  .on-dark svg { color: #a78bfa; --shade: #0a0a0a } .on-dark .word i { background: #a78bfa }
+  .ink svg { color: #0a0a0a; --shade: #fff } .white svg { color: #fff; --shade: #0a0a0a }
+  .tile { width: 84px; height: 84px; border-radius: 20px; display: grid; place-items: center; border: 1px solid #e2e8f0 }
+  .tile svg { width: 46px; height: 46px } .tile.dark { border-color: #0a0a0a }
+
+  .clear { position: relative; padding: 20px; border: 1px dashed #a78bfa }
+  .clear .logo { outline: 1px solid #e2e8f0; line-height: 1 } .clear .word { line-height: 1 }
+  .clear b { position: absolute; font: 500 11px/20px "JetBrains Mono"; color: #6d28d9 }
+  .swatches { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; align-items: end; margin-top: 18px }
+  .swatches > div { height: 100%; display: flex; flex-direction: column }
+  .swatches div div { flex: 1; border-radius: 8px; margin-bottom: 8px }
+  .swatches strong { display: block; font-weight: 600; font-size: 12.5px; white-space: nowrap } .swatches code { font: 400 11.5px "JetBrains Mono"; color: #475569 }
+  .type { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center }
+  .type p:first-child { font-size: 34px; line-height: 1.2 } .type span { color: #475569 }
+  .shots { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 14px; min-height: 0 }
+  .shots figure { display: flex; flex-direction: column; min-height: 0 }
+  .shot { flex: 1; min-height: 0; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff top / cover no-repeat }
+  .tabs { background: #dfe3e8; padding: 10px 12px 0; display: flex; flex-direction: column }
+  .tab { background: #fff; border-radius: 8px 8px 0 0; width: 270px; padding: 9px 12px; display: flex; gap: 9px; align-items: center; white-space: nowrap; overflow: hidden; font-size: 12px }
+  .tab img { width: 16px; height: 16px }
+  .url { flex: 1; background: #fff; margin: 0 -12px; padding: 12px 16px; text-align: left; border-radius: 0 0 7px 7px }
+  .url span { display: block; background: #f3f4f6; border-radius: 99px; padding: 7px 16px; font-size: 12px; color: #475569 }
+</style>
+
+<section style="grid-column: span 12">
+  <h2>Primary logo</h2>
+  <div class="fill" style="flex-direction:column; gap:10px">
+    <span data-logo style="--s:116px"></span>
+    <p class="note" style="font-size:15px">The underscore is shortened and raised slightly to become a distinct, intentional part of the brand.</p>
+  </div>
+</section>
+
+<section style="grid-column: span 3"><h2>Mark</h2><div class="fill"><span data-mark style="width:88px"></span></div></section>
+<section style="grid-column: span 3"><h2>Icon</h2><div class="fill" style="gap:20px"><div class="tile"><span data-mark></span></div><div class="tile dark on-dark"><span data-mark></span></div></div></section>
+<section style="grid-column: span 3"><h2>Stacked</h2><div class="fill"><span data-logo class="stacked" style="--s:34px"></span></div></section>
+<section style="grid-column: span 3" class="dark on-dark"><h2>On dark</h2><div class="fill"><span data-logo style="--s:34px"></span></div></section>
+
+<section style="grid-column: span 3"><h2>One colour</h2><div class="fill" style="gap:20px"><div class="tile ink"><span data-mark></span></div><div class="tile dark white"><span data-mark></span></div></div></section>
+<section style="grid-column: span 3"><h2>Minimum size</h2><div class="fill" style="align-items:end; padding-bottom:22px">
+  <figure><span data-mark style="display:inline-block; width:16px"></span><figcaption>16px</figcaption></figure>
+  <figure><span data-logo style="--s:11.4px"></span><figcaption>96px</figcaption></figure></div></section>
+<section style="grid-column: span 3"><h2>Clear space</h2><div class="fill" style="flex-direction:column; gap:10px"><div class="clear"><b style="left:7px;top:calc(50% - 10px)">x</b><b style="right:7px;top:calc(50% - 10px)">x</b><b style="top:0;left:50%">x</b><b style="bottom:0;left:50%">x</b><span data-logo style="--s:26px"></span></div><p class="note" style="font-size:12px">x = height of the mark</p></div></section>
+<section style="grid-column: span 3"><h2>Typography</h2><div class="type">
+  <div><p style="font-weight:700;letter-spacing:-.03em">Aa</p><strong>Manrope</strong><br><span>Headings, text</span></div>
+  <div><p style="font-family:'JetBrains Mono'">Aa</p><strong>JetBrains Mono</strong><br><span>Wordmark, code</span></div></div></section>
+
+<section style="grid-column: span 5"><h2>Colours</h2><div class="swatches" id="colours"></div></section>
+<section style="grid-column: span 7"><h2>In use</h2><div class="shots">
+  <figure><div class="shot" style="background-image:url(../e2e/homepage.spec.ts-snapshots/homepage-chromium-linux.png)"></div><figcaption>Website</figcaption></figure>
+  <figure><div class="shot" style="background:#0a0a0a url(../public/og.png) center / contain no-repeat"></div><figcaption>Link preview</figcaption></figure>
+  <figure><div class="shot tabs"><div class="tab"><img src="../public/favicon.svg" alt="">Lambda Software | Websites, int…</div><div class="url"><span>lambdasoftware.be</span></div></div><figcaption>Browser tab</figcaption></figure>
+</div></section>
+
+<script>
+  // Same shape as docs/logo-solid.svg.
+  const paths = `<path fill="currentColor" d="M94 200L141 100 194 200ZM94 200L194 200 147 300ZM47 300L94 200 147 300ZM47 300L147 300 100 400ZM0 400L47 300 100 400ZM88 0L188 0 141 100ZM141 100L188 0 241 100ZM141 100L241 100 194 200ZM194 200L241 100 294 200ZM194 200L294 200 247 300ZM247 300L294 200 347 300ZM247 300L347 300 300 400ZM300 400L347 300 400 400Z"/>`;
+  let n = 0;
+  const mark = () => { const id = `f${n++}`; return `<svg viewBox="0 0 400 400"><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="194" y1="200" x2="144.52" y2="226.22"><stop style="stop-color:var(--shade)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--shade)" stop-opacity="0"/></linearGradient>${paths}<path fill="url(#${id})" d="M141 100L194 200 100 400H0Z"/></svg>`; };
+  document.querySelectorAll('[data-mark]').forEach(e => e.innerHTML = mark());
+  document.querySelectorAll('[data-logo]').forEach(e => { e.classList.add('logo'); e.innerHTML = `${mark()}<span class="word">lambda<i></i>software</span>`; });
+  colours.innerHTML = [['Ink','#0A0A0A'],['Slate','#475569'],['Accent','#7C3AED'],['Accent text','#6D28D9'],['On dark','#A78BFA'],['Surface','#F3F4F6'],['White','#FFFFFF']]
+    .map(([n, c]) => `<div><div style="background:${c};${/F/.test(c[1]) ? 'border:1px solid #e2e8f0' : ''}"></div><strong>${n}</strong><code>${c}</code></div>`).join('');
+</script>
+</html>

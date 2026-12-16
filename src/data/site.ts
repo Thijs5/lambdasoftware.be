@@ -12,6 +12,8 @@ export const site = {
     description:
       'Lambda Software helps small and medium-sized businesses in Belgium take bookings online, cut manual work and connect existing tools with custom software.',
     ogImage: '/og.png',
+    // Matches the text in og.png. Change both together.
+    ogImageAlt: 'Lambda Software builds websites, integrations and custom software',
   },
 
   hero: {

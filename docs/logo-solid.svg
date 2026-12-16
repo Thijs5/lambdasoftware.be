@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Lambda Software">
+  <defs>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="194" y1="200" x2="144.52" y2="226.22">
+      <stop stop-color="#2e1065" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#2e1065" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Consistently wound triangle subpaths share one fill to avoid hairlines at icon sizes. -->
+  <path fill="#7c3aed" d="
+    M94 200L141 100 194 200Z
+    M94 200L194 200 147 300Z
+    M47 300L94 200 147 300Z
+    M47 300L147 300 100 400Z
+    M0 400L47 300 100 400Z
+    M88 0L188 0 141 100Z
+    M141 100L188 0 241 100Z
+    M141 100L241 100 194 200Z
+    M194 200L241 100 294 200Z
+    M194 200L294 200 247 300Z
+    M247 300L294 200 347 300Z
+    M247 300L347 300 300 400Z
+    M300 400L347 300 400 400Z"/>
+  <path fill="url(#fold)" d="M141 100L194 200 100 400H0Z"/>
+</svg>

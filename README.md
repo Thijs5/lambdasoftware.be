@@ -44,14 +44,14 @@ for work" toggle. Lines marked `// EDIT` are placeholders.
 
 Structure and styling:
 
-- `src/styles/global.css` design tokens (from `docs/brand-sheet.png`) and base styles
+- `src/styles/global.css` design tokens and base styles
 - `src/pages/index.astro` the page sections and their scoped CSS
 - `src/pages/llms.txt.ts` machine-readable summary for AI crawlers
 - `src/components/Logo.astro` the mark (inline SVG) and wordmark
 - `src/layouts/Base.astro` `<head>`, meta, Open Graph, structured data
 - `public/count.js` unmodified copy of GoatCounter's analytics script
 
-Design decisions and the brand-sheet rating live in `DESIGN.md`.
+Design decisions live in `DESIGN.md`, the logo and brand sheet in `docs/`.
 
 ## Tests
 
@@ -115,5 +115,6 @@ Trigger a deploy manually from the Actions tab (`workflow_dispatch`) if needed.
 
 ## Social share image
 
-Optional: drop a 1200x630 PNG at `public/og.png` (already referenced in
-`src/data/site.ts`).
+`public/og.png` (1200x630) is what people see when the link is shared. Its text is
+part of the image, so it doesn't follow changes in `src/data/site.ts`: when the
+positioning changes, replace the image and update `ogImageAlt` in that file.
